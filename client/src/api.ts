@@ -23,3 +23,9 @@ export async function getJSON<T>(url: string): Promise<T> {
 }
 
 export const price = (cents: number) => `€${(cents / 100).toFixed(2)}`;
+
+export type ProductPageResult = {
+  items: Product[];
+  total: number;
+  pageSize: number;
+};

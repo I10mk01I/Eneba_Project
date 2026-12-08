@@ -48,7 +48,7 @@ func main() {
 	})
 
 	db := client.Database("eneba")
-	r.Get("/api/products", listProducts(db))
+	r.Get("/api/products", storeProducts(db))
 	r.Get("/api/products/{slug}", getProduct(db))
 
 	port := os.Getenv("PORT")

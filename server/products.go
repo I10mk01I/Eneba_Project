@@ -23,22 +23,6 @@ func serverError(w http.ResponseWriter, err error) {
 	http.Error(w, "internal error", http.StatusInternalServerError)
 }
 
-func listProducts(db *mongo.Database) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		cur, err := db.Collection("products").Find(r.Context(), bson.M{},
-			options.Find().SetSort(bson.M{"name": 1}).SetLimit(60))
-		if err != nil {
-			serverError(w, err)
-			return
-		}
-		products := []models.Product{}
-		if err := cur.All(r.Context(), &products); err != nil {
-			serverError(w, err)
-			return
-		}
-		writeJSON(w, products)
-	}
-}
 
 func getProduct(db *mongo.Database) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
