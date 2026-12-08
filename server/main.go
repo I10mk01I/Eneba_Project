@@ -47,6 +47,10 @@ func main() {
 		_ = json.NewEncoder(w).Encode(map[string]string{"database": status})
 	})
 
+	db := client.Database("eneba")
+	r.Get("/api/products", listProducts(db))
+	r.Get("/api/products/{slug}", getProduct(db))
+
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
