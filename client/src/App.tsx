@@ -1,25 +1,51 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, Route, Routes } from "react-router-dom";
+import { LoginPage, RequireUser, useUser } from "./auth";
+import { CartPage, CartProvider, useCart } from "./cart";
+import HomePage from "./HomePage";
 import ProductPage from "./ProductPage";
-import HomePage from "./HomePage.tsx";
 import SearchBox from "./SearchBox";
 import StorePage from "./StorePage";
 
+function Nav() {
+  const { data: user } = useUser();
+  const { items } = useCart();
+  const client = useQueryClient();
+
+  async function signOut() {
+    const res = await fetch("/api/auth/logout", { method: "POST" });
+    if (res.ok) client.setQueryData(["me"], null);
+  }
+
+  return (
+    <nav className="flex gap-4 text-base">
+      <Link to="/store">Store</Link>
+      <Link to="/cart">Cart ({items.length})</Link>
+      {user ? <button onClick={signOut}>Sign out</button> : <Link to="/login">Sign in</Link>}
+    </nav>
+  );
+}
+
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#4618AC] text-white">
-      <header className="mx-auto flex max-w-5xl items-center gap-4 p-4 text-2xl font-bold">
-        <Link to="/">Marketplace</Link>
-        <SearchBox />
-        <Link to="/store" className="text-base">Store</Link>
-      </header>
-      <main className="mx-auto max-w-5xl p-4">
-        <Routes>
-          <Route path="/" element={<HomePage />}></Route>
-          {/* <Route path="/" element={<Navigate to="/store" replace />} /> */}
-          <Route path="/store" element={<StorePage />} />
-          <Route path="/product/:slug" element={<ProductPage />} />
-        </Routes>
-      </main>
-    </div>
+    <CartProvider>
+      <div className="min-h-screen bg-brand text-white">
+        <header className="mx-auto flex max-w-5xl flex-wrap items-center gap-4 p-4 text-2xl font-bold">
+          <Link to="/">Marketplace</Link>
+          <SearchBox />
+          <Nav />
+        </header>
+        <main className="mx-auto max-w-5xl p-4">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/store" element={<StorePage />} />
+            <Route path="/product/:slug" element={<ProductPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/checkout" element={<RequireUser><p>Checkout comes on day 6.</p></RequireUser>} />
+          </Routes>
+        </main>
+      </div>
+    </CartProvider>
   );
 }

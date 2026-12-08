@@ -13,10 +13,11 @@ import (
 	"github.com/joho/godotenv"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
+	"go.mongodb.org/mongo-driver/v2/bson"
 
-	"github.com/I10mk01I/Eneba_Project/server/home/deals"
 	"github.com/I10mk01I/Eneba_Project/server/home/banners"
 	"github.com/I10mk01I/Eneba_Project/server/home/bestsellers"
+	"github.com/I10mk01I/Eneba_Project/server/home/deals"
 )
 
 func main() {
@@ -52,9 +53,26 @@ func main() {
 	})
 
 	db := client.Database("eneba")
+
+	if os.Getenv("JWT_SECRET") == "" {
+		log.Fatal("JWT_SECRET is not set")
+	}
+	// The database itself refuses duplicate emails.
+	if _, err := db.Collection("users").Indexes().CreateOne(context.Background(), mongo.IndexModel{
+		Keys:    bson.D{{Key: "email", Value: 1}},
+		Options: options.Index().SetUnique(true),
+	}); err != nil {
+		log.Fatal(err)
+	}
+
+	r.Post("/api/auth/register", register(db))
+	r.Post("/api/auth/login", login(db))
+	r.Post("/api/auth/logout", logout)
+	r.Get("/api/auth/me", requireAuth(me))
+
 	r.Get("/api/products", storeProducts(db))
 	r.Get("/api/products/{slug}", getProduct(db))
-		
+
 	r.Get("/api/home/banners", banners.Handler(db))
 	r.Get("/api/home/bestsellers", bestsellers.Handler(db))
 	r.Get("/api/home/deals", deals.Handler(db))

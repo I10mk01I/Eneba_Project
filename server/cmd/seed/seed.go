@@ -43,7 +43,7 @@ func main() {
 				ID: bson.NewObjectID(), Slug: slug, Name: name, Platform: platform,
 				Region:      []string{"Global", "Europe"}[mrand.IntN(2)],
 				Description: "Digital key for " + game + " on " + platform + ".",
-				ImageURL:    "https://placehold.co/300x400/4618AC/FFFFFF?text=" + url.QueryEscape(game),
+				ImageURL:    "https://cdn.myonlinestore.eu/941eb4b5-6be1-11e9-a722-44a8421b9960/image/cache/full/7311dc63bebeaa6a9cd74e4a54a41d40b2e4e0bb.jpg?20261207091331" + url.QueryEscape(game),
 			}
 			base := 999 + mrand.IntN(4000)
 			for i, seller := range sellers[:2+mrand.IntN(3)] {
