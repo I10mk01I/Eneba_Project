@@ -13,6 +13,10 @@ import (
 	"github.com/joho/godotenv"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
+
+	"github.com/I10mk01I/Eneba_Project/server/home/deals"
+	"github.com/I10mk01I/Eneba_Project/server/home/banners"
+	"github.com/I10mk01I/Eneba_Project/server/home/bestsellers"
 )
 
 func main() {
@@ -50,6 +54,10 @@ func main() {
 	db := client.Database("eneba")
 	r.Get("/api/products", storeProducts(db))
 	r.Get("/api/products/{slug}", getProduct(db))
+		
+	r.Get("/api/home/banners", banners.Handler(db))
+	r.Get("/api/home/bestsellers", bestsellers.Handler(db))
+	r.Get("/api/home/deals", deals.Handler(db))
 
 	port := os.Getenv("PORT")
 	if port == "" {
@@ -57,4 +65,5 @@ func main() {
 	}
 	log.Println("listening on port", port)
 	log.Fatal(http.ListenAndServe(":"+port, r))
+
 }

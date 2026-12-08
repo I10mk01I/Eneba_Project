@@ -1,1 +1,16 @@
-@import "tailwindcss"; 
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap");
+@import "tailwindcss";
+
+/* Compare these with eneba.com in DevTools and adjust. */
+@theme {
+  --color-brand: #4618ac;
+  --color-surface: #351283;
+  --color-accent: #ffd700;
+  --font-sans: "Open Sans", Arial, sans-serif;
+}
+
+
+body {
+  background: var(--color-brand);
+  color: white;
+}

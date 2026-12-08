@@ -1,5 +1,6 @@
-import { Link, Navigate, Route, Routes } from "react-router-dom";
+import { Link, Route, Routes } from "react-router-dom";
 import ProductPage from "./ProductPage";
+import HomePage from "./HomePage.tsx";
 import SearchBox from "./SearchBox";
 import StorePage from "./StorePage";
 
@@ -13,8 +14,8 @@ export default function App() {
       </header>
       <main className="mx-auto max-w-5xl p-4">
         <Routes>
-          {/* Temporary: the real homepage comes on day 4. */}
-          <Route path="/" element={<Navigate to="/store" replace />} />
+          <Route path="/" element={<HomePage />}></Route>
+          {/* <Route path="/" element={<Navigate to="/store" replace />} /> */}
           <Route path="/store" element={<StorePage />} />
           <Route path="/product/:slug" element={<ProductPage />} />
         </Routes>

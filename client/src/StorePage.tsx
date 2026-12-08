@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Link, useSearchParams } from "react-router-dom";
-import { getJSON, price, type ProductPageResult } from "./api";
+import { useSearchParams } from "react-router-dom";
+import { getJSON, type ProductPageResult } from "./api";
+import ProductCard from "./ProductCard";
 
 const field = "rounded bg-white p-2 text-black";
 
@@ -55,11 +56,7 @@ export default function StorePage() {
           </p>
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {data.items.map((p) => (
-              <Link key={p.id} to={`/product/${p.slug}`}>
-                <img src={p.imageUrl} alt="" className="rounded" />
-                <p>{p.name}</p>
-                <p className="font-bold">From {price(p.minPriceCents)}</p>
-              </Link>
+              <ProductCard key={p.id} product={p} />
             ))}
           </div>
           <div className="mt-6 flex justify-center gap-4">
