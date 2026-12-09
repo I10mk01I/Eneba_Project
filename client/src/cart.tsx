@@ -41,7 +41,7 @@ export function CartPage() {
         </div>
       ))}
       <p className="my-4 text-xl font-bold">Total: {price(total)}</p>
-      <Link to="/checkout" className="rounded bg-accent px-4 py-2 font-bold text-black">Checkout</Link>
+      <Link to="/checkout" className="btn-primary px-4 py-2">Checkout</Link>
     </>
   );
 }

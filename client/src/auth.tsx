@@ -43,14 +43,14 @@ export function LoginPage() {
     navigate(from, { replace: true });
   }
 
-  const input = "rounded bg-white p-2 text-black";
+  const input = "rounded field";
   return (
     <form onSubmit={submit} className="mx-auto flex max-w-sm flex-col gap-3">
       <h1 className="text-2xl font-bold">{mode === "login" ? "Sign in" : "Create account"}</h1>
       <input name="email" type="email" required placeholder="Email" className={input} />
       <input name="password" type="password" required minLength={8} placeholder="Password" className={input} />
       {message && <p role="alert">{message}</p>}
-      <button className="rounded bg-accent p-2 font-bold text-black">Continue</button>
+      <button className="btn-primary p-2">Continue</button>
       <button type="button" onClick={() => setMode(mode === "login" ? "register" : "login")}>
         {mode === "login" ? "New here? Create an account" : "Have an account? Sign in"}
       </button>

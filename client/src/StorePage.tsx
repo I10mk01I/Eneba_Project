@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { getJSON, type ProductPageResult } from "./api";
 import ProductCard from "./ProductCard";
 
-const field = "rounded bg-white p-2 text-black";
+const field = "field";
 
 export default function StorePage() {
   // The URL holds the filters, so refresh, Back and shared links all work.

@@ -1,0 +1,17 @@
+OK	Elden Ring	elden_ring.jpg	85369 bytes	https://cdn.akamai.steamstatic.com/steam/apps/1245620/library_600x900.jpg
+OK	Cyberpunk 2077	cyberpunk_2077.jpg	85245 bytes	https://cdn.akamai.steamstatic.com/steam/apps/1091500/library_600x900.jpg
+OK	Hogwarts Legacy	hogwarts_legacy.jpg	90534 bytes	https://cdn.akamai.steamstatic.com/steam/apps/990080/library_600x900.jpg
+OK	Baldurs Gate 3	baldurs_gate_3.jpg	105436 bytes	https://cdn.akamai.steamstatic.com/steam/apps/1086940/library_600x900.jpg
+OK	Red Dead Redemption 2	red_dead_redemption_2.jpg	108724 bytes	https://cdn.akamai.steamstatic.com/steam/apps/1174180/library_600x900.jpg
+OK	The Witcher 3	the_witcher_3.jpg	95441 bytes	https://cdn.akamai.steamstatic.com/steam/apps/292030/library_600x900.jpg
+OK	Stardew Valley	stardew_valley.jpg	107448 bytes	https://cdn.akamai.steamstatic.com/steam/apps/413150/library_600x900.jpg
+OK	Hades	hades.jpg	110299 bytes	https://cdn.akamai.steamstatic.com/steam/apps/1145360/library_600x900.jpg
+OK	Hollow Knight	hollow_knight.jpg	82930 bytes	https://cdn.akamai.steamstatic.com/steam/apps/367520/library_600x900.jpg
+OK	Resident Evil 4	resident_evil_4.jpg	63360 bytes	https://cdn.akamai.steamstatic.com/steam/apps/2050650/library_600x900.jpg
+OK	Forza Horizon 5	forza_horizon_5.jpg	96606 bytes	https://cdn.akamai.steamstatic.com/steam/apps/1551360/library_600x900.jpg
+OK	EA Sports FC 25	ea_sports_fc_25.jpg	87454 bytes	https://cdn.akamai.steamstatic.com/steam/apps/2669320/library_600x900.jpg
+OK	Diablo IV	diablo_iv.jpg	94702 bytes	https://cdn.akamai.steamstatic.com/steam/apps/2344520/library_600x900.jpg
+OK	Sekiro	sekiro.jpg	74335 bytes	https://cdn.akamai.steamstatic.com/steam/apps/814380/library_600x900.jpg
+OK	It Takes Two	it_takes_two.jpg	100534 bytes	https://cdn.akamai.steamstatic.com/steam/apps/1426210/library_600x900.jpg
+OK	Terraria	terraria.jpg	110761 bytes	https://cdn.akamai.steamstatic.com/steam/apps/105600/library_600x900.jpg
+OK	Cuphead	cuphead.jpg	60593 bytes	https://cdn.akamai.steamstatic.com/steam/apps/268910/library_600x900.jpg

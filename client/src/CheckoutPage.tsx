@@ -54,13 +54,13 @@ export default function CheckoutPage() {
       ))}
       <p className="my-4 text-xl font-bold">Total: {price(total)}</p>
       <p className="mb-2 text-sm text-white/70">Test mode: no real money or card details.</p>
-      <select value={payment} onChange={(e) => setPayment(e.target.value)} className="mb-3 w-full rounded bg-white p-2 text-black">
+      <select value={payment} onChange={(e) => setPayment(e.target.value)} className="mb-3 w-full rounded field">
         <option value="success">Test card ending 4242 (succeeds)</option>
         <option value="declined">Test card ending 0002 (declined)</option>
       </select>
       {pay.error && <p role="alert" className="mb-2">{pay.error.message}</p>}
       <button disabled={pay.isPending} onClick={() => pay.mutate()}
-        className="w-full rounded bg-accent p-3 font-bold text-black disabled:opacity-50">
+        className="w-full btn-primary p-3 disabled:opacity-50">
         {pay.isPending ? "Processing..." : `Pay ${price(total)}`}
       </button>
     </div>

@@ -40,7 +40,7 @@ export default function SearchBox() {
         onChange={(e) => { setText(e.target.value); setOpen(true); }}
         onKeyDown={(e) => e.key === "Escape" && setOpen(false)} />
       {open && term.length >= 2 && data && (
-        <ul className="absolute z-10 w-full rounded bg-white text-base font-normal text-black shadow-lg">
+        <ul className="absolute z-10 w-full rounded bg-white text-base font-normal text-black shadow-dropdown">
           {data.items.length === 0 && <li className="p-2">No matches. Try another name.</li>}
           {data.items.slice(0, 5).map((p) => (
             <li key={p.id}>

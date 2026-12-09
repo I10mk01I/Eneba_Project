@@ -88,6 +88,7 @@ func main() {
 	r.Get("/api/home/bestsellers", bestsellers.Handler(db))
 	r.Get("/api/home/deals", deals.Handler(db))
 
+
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"

@@ -26,11 +26,11 @@ export default function ProductPage() {
                 <p className="my-4">{product.description}</p>
                 <h2 className="text-xl font-bold">Offers</h2>
                 {offers.map((o) => (
-                    <div key={o.id} className="mt-2 flex justify-between rounded bg-white p-3 text-black">
+                    <div key={o.id} className="mt-2 flex justify-between rounded field text-black">
                         <span>{o.seller} (rated {o.sellerRating.toFixed(1)})</span>
                         <span>
                             <strong>{price(o.priceCents)}</strong>
-                            <button className="ml-3 rounded bg-accent px-3 py-1 font-bold animate-wiggle"
+                            <button className="btn-primary ml-3 px-3 py-1"
                                 onClick={() => add({ offerId: o.id, name: product.name, seller: o.seller, priceCents: o.priceCents })}>
                                 {items.some((i) => i.offerId === o.id) ? "In cart" : "Add to cart"}
                             </button>
