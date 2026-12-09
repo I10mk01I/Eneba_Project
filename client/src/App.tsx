@@ -6,6 +6,8 @@ import HomePage from "./HomePage";
 import ProductPage from "./ProductPage";
 import SearchBox from "./SearchBox";
 import StorePage from "./StorePage";
+import CheckoutPage from "./CheckoutPage"; 
+import OrdersPage from "./OrdersPage"
 
 function Nav() {
   const { data: user } = useUser();
@@ -21,7 +23,12 @@ function Nav() {
     <nav className="flex gap-4 text-base">
       <Link to="/store">Store</Link>
       <Link to="/cart">Cart ({items.length})</Link>
-      {user ? <button onClick={signOut}>Sign out</button> : <Link to="/login">Sign in</Link>}
+      {user ? (
+        <>
+          <Link to="/orders">Orders</Link>
+          <button onClick={signOut}>Sign out</button>
+        </>
+      ) : <Link to="/login">Sign in</Link>}
     </nav>
   );
 }
@@ -42,7 +49,8 @@ export default function App() {
             <Route path="/product/:slug" element={<ProductPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/login" element={<LoginPage />} />
-            <Route path="/checkout" element={<RequireUser><p>Checkout comes on day 6.</p></RequireUser>} />
+            <Route path="/checkout" element={<RequireUser><CheckoutPage /></RequireUser>} />
+            <Route path="/orders" element={<RequireUser><OrdersPage /></RequireUser>} />
           </Routes>
         </main>
       </div>

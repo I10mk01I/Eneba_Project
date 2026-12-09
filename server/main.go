@@ -11,9 +11,9 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/go-chi/chi/v5/middleware"
 	"github.com/joho/godotenv"
+	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
-	"go.mongodb.org/mongo-driver/v2/bson"
 
 	"github.com/I10mk01I/Eneba_Project/server/home/banners"
 	"github.com/I10mk01I/Eneba_Project/server/home/bestsellers"
@@ -64,6 +64,17 @@ func main() {
 	}); err != nil {
 		log.Fatal(err)
 	}
+
+	// One order per user per idempotency key.
+	if _, err := db.Collection("orders").Indexes().CreateOne(context.Background(), mongo.IndexModel{
+		Keys:    bson.D{{Key: "userEmail", Value: 1}, {Key: "idempotencyKey", Value: 1}},
+		Options: options.Index().SetUnique(true),
+	}); err != nil {
+		log.Fatal(err)
+	}
+
+	r.Post("/api/orders", requireAuth(createOrder(db)))
+	r.Get("/api/orders", requireAuth(listOrders(db)))
 
 	r.Post("/api/auth/register", register(db))
 	r.Post("/api/auth/login", login(db))
