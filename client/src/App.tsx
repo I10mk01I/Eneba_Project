@@ -7,7 +7,8 @@ import ProductPage from "./ProductPage";
 import SearchBox from "./SearchBox";
 import StorePage from "./StorePage";
 import CheckoutPage from "./CheckoutPage";
-import OrdersPage from "./OrdersPage"
+import OrdersPage from "./OrdersPage";
+import Footer from "./Footer";
 
 function Nav() {
   const { data: user } = useUser();
@@ -36,7 +37,7 @@ function Nav() {
 export default function App() {
   return (
     <CartProvider>
-      <div>
+      <div className="flex min-h-screen flex-col bg-brand text-white">
         <header className="sticky top-0 z-20 border-b border-border bg-surface-deep">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
             <Link to="/" className="text-2xl font-bold">The Gameplace</Link>
@@ -44,7 +45,7 @@ export default function App() {
             <Nav />
           </div>
         </header>
-        <main className="mx-auto max-w-6xl p-4">
+        <main className="mx-auto w-full max-w-6xl flex-1 p-4">
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/store" element={<StorePage />} />
@@ -55,6 +56,7 @@ export default function App() {
             <Route path="/orders" element={<RequireUser><OrdersPage /></RequireUser>} />
           </Routes>
         </main>
+        <Footer />
       </div>
     </CartProvider >
   );

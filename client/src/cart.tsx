@@ -31,17 +31,41 @@ export function CartProvider({ children }: { children: ReactNode }) {
 export function CartPage() {
   const { items, remove } = useCart();
   const total = items.reduce((sum, i) => sum + i.priceCents, 0);
-  if (!items.length) return <p>Your cart is empty. <Link to="/store" className="underline">Browse the store</Link></p>;
+
+  if (!items.length) {
+    return (
+      <div className="panel mx-auto max-w-md text-center">
+        <h1 className="mb-2 text-2xl font-bold">Your cart is empty</h1>
+        <p className="mb-4 text-text-secondary">Find a game and compare offers.</p>
+        <Link to="/store" className="btn-primary">Browse the store</Link>
+      </div>
+    );
+  }
   return (
     <>
-      {items.map((i) => (
-        <div key={i.offerId} className="mb-2 flex justify-between gap-3 rounded bg-surface p-3">
-          <span>{i.name} from {i.seller}</span>
-          <span>{price(i.priceCents)} <button className="ml-3 underline" onClick={() => remove(i.offerId)}>Remove</button></span>
+      <h1 className="mb-4 text-2xl font-bold">Your cart ({items.length})</h1>
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_320px]">
+        <ul className="space-y-3">
+          {items.map((i) => (
+            <li key={i.offerId} className="panel flex items-center justify-between gap-4">
+              <div>
+                <p className="font-semibold">{i.name}</p>
+                <p className="text-sm text-text-muted">Sold by {i.seller}</p>
+              </div>
+              <div className="text-right">
+                <p className="font-bold">{price(i.priceCents)}</p>
+                <button className="text-sm text-text-secondary underline hover:text-pink-light"
+                  onClick={() => remove(i.offerId)}>Remove</button>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="panel lg:sticky lg:top-24">
+          <p className="flex justify-between text-xl font-bold"><span>Total</span><span>{price(total)}</span></p>
+          <p className="mb-4 mt-1 text-sm text-text-muted">Keys are delivered instantly after payment.</p>
+          <Link to="/checkout" className="btn-primary w-full">Go to checkout</Link>
         </div>
-      ))}
-      <p className="my-4 text-xl font-bold">Total: {price(total)}</p>
-      <Link to="/checkout" className="btn-primary px-4 py-2">Checkout</Link>
+      </div>
     </>
   );
 }

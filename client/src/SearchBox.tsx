@@ -26,26 +26,40 @@ export default function SearchBox() {
     e.preventDefault();
     // Keep the current filters when already in the store.
     const params = new URLSearchParams(location.pathname === "/store" ? location.search : "");
-    params.set("q", text.trim());
+    if (text.trim()) params.set("q", text.trim());
+    else params.delete("q");
     params.delete("page");
     setOpen(false);
     navigate(`/store?${params}`);
   }
 
   return (
-    <form onSubmit={submit} className="relative flex-1"
+    <form role="search" onSubmit={submit} className="relative min-w-[220px] flex-1"
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}>
-      <input value={text} placeholder="Search games" aria-label="Search games"
-        className="w-full rounded bg-white p-2 text-base font-normal text-black"
-        onChange={(e) => { setText(e.target.value); setOpen(true); }}
-        onKeyDown={(e) => e.key === "Escape" && setOpen(false)} />
+      <label htmlFor="search" className="sr-only">Search games</label>
+      <div className="relative">
+        <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3">
+          <svg className="h-4 w-4 text-brand" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+            width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" strokeLinecap="round" strokeWidth="2"
+              d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z" />
+          </svg>
+        </div>
+        <input id="search" type="search" autoComplete="off" value={text} placeholder="Search games"
+          className="field block w-full py-3 ps-9 pe-24 text-sm font-normal shadow-xs"
+          onChange={(e) => { setText(e.target.value); setOpen(true); }}
+          onKeyDown={(e) => e.key === "Escape" && setOpen(false)} />
+        <button type="submit" className="btn-primary absolute top-1 bottom-1 end-1 px-5 py-1.5 text-xs">
+          Search
+        </button>
+      </div>
       {open && term.length >= 2 && data && (
-        <ul className="absolute z-10 w-full rounded bg-white text-base font-normal text-black shadow-dropdown">
+        <ul className="absolute top-full z-10 mt-1 w-full overflow-hidden rounded-md bg-white text-base font-normal text-surface-deep shadow-dropdown">
           {data.items.length === 0 && <li className="p-2">No matches. Try another name.</li>}
           {data.items.slice(0, 5).map((p) => (
             <li key={p.id}>
               <Link to={`/product/${p.slug}`} onClick={() => setOpen(false)}
-                className="block p-2 hover:bg-gray-100">{p.name}</Link>
+                className="block p-2 hover:bg-purple-light/30">{p.name}</Link>
             </li>
           ))}
         </ul>

@@ -47,7 +47,7 @@
   --color-border-accent: #fad318;
   --color-border-purple: #c5b1f1;
 
-   /* Shadows */
+  /* Shadows */
   --shadow-dropdown: 0 2px 18px 0 rgba(40, 20, 80, 0.33);
 
   /* Transitions */
@@ -70,9 +70,20 @@
     transition: background-color var(--transition-fast);
     cursor: pointer;
   }
-  .btn-primary:hover { background: var(--color-accent-hover); }
-  .btn-primary:active { background: var(--color-accent-active); }
-  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; background: var(--color-accent); }
+
+  .btn-primary:hover {
+    background: var(--color-accent-hover);
+  }
+
+  .btn-primary:active {
+    background: var(--color-accent-active);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: var(--color-accent);
+  }
 
   .field {
     border: 1px solid transparent;
@@ -81,16 +92,33 @@
     color: var(--color-surface-deep);
     background: #fff;
   }
-  .field::placeholder { color: var(--color-text-muted); }
-  .field:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+
+  .field::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .field:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+  }
+
+
+  .panel {
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+  }
 }
 
 
-*, ::before, ::after{
+*,
+::before,
+::after {
   box-sizing: border-box;
 }
 
-html{
+html {
   font-family: var(--font-metrophobic);
 }
 
@@ -100,3 +128,7 @@ body {
   color: white;
 }
 
+button:hover,
+a:hover {
+  cursor: pointer;
+}
