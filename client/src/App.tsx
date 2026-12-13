@@ -40,7 +40,9 @@ export default function App() {
       <div className="flex min-h-screen flex-col bg-brand text-white">
         <header className="sticky top-0 z-20 border-b border-border bg-surface-deep">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-3">
-            <Link to="/" className="text-2xl font-bold">The Gameplace</Link>
+            <Link to="/" className="mx-auto text-2xl font-bold">
+              <img src="./public/logos/logo.png" className="w-[150px] mx-auto" />
+            </Link>
             <SearchBox />
             <Nav />
           </div>
